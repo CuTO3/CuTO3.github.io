@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>薄层色谱 TLC 模拟器</title>
+<link rel="stylesheet" href="pages/tlc/style.css">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="stylesheet" href="shared/lab-theme.css">
+<link rel="stylesheet" href="shared/theme.css"><script defer src="shared/projects.js"></script><script defer src="shared/navigation.js"></script></head>
+<body class="lab-tlc">
+<nav class="site-nav" data-project-nav="tlc" aria-label="项目导航"></nav>
+<header>
+  <h1>薄层色谱 TLC 模拟器</h1>
+  <p>毛细流动 × 泊车随机行走 × F254 暗斑 —— 基于有机化学实验 A1 第 5–7 周报告的建模观点</p>
+</header>
+
+<div class="grid">
+  <!-- ============ 左：控制 ============ -->
+  <div class="card scroll">
+    <div class="sec">
+      <h2>展开剂</h2>
+      <select id="eluent">
+        <option value="mix" selected>石油醚 : 乙酸乙酯</option>
+        <option value="pe">纯石油醚 PE</option>
+        <option value="ea">纯乙酸乙酯 EA</option>
+        <option value="dcm">纯二氯甲烷 CH₂Cl₂</option>
+        <option value="dcmpe">CH₂Cl₂ : PE = 1 : 5</option>
+        <option value="acetone">丙酮</option>
+        <option value="meoh">甲醇</option>
+      </select>
+      <div id="ratioWrap" style="margin-top:12px;">
+        <div class="ctl-head"><span class="name" id="ratioLabel">配比 5 : 1</span>
+          <span><span class="val" id="phiLabel">17</span><span class="unit">% EA</span></span></div>
+        <input type="range" id="phiEA" min="5" max="100" step="1" value="17" aria-label="EA占比">
+      </div>
+      <div class="hint" id="strengthInfo">溶剂强度 ε° ≈ 0.087</div>
+    </div>
+
+    <div class="sec">
+      <h2>平行点板 · 样品点</h2>
+      <div id="laneList"></div>
+      <button class="addlane" id="addLane">＋ 添加点样点</button>
+      <div class="hint">每个点可选 1–3 种组分，同一点选多种即混合样；各点并排在原点线上</div>
+    </div>
+
+    <div class="sec">
+      <h2>点样参数</h2>
+      <div class="ctl-head"><span class="name">点样浓度</span><span><span class="val" id="concLabel">适中</span></span></div>
+      <input type="range" id="conc" min="1" max="5" step="1" value="2" aria-label="点样浓度">
+      <div class="ctl-head" style="margin-top:10px;"><span class="name">点样半径</span>
+        <span><span class="val" id="rLabel">1.0</span><span class="unit">mm</span></span></div>
+      <input type="range" id="rspot" min="2" max="30" step="1" value="10" aria-label="点样半径">
+      <label class="switch"><input type="checkbox" id="dip"><span class="tr"></span>点样线浸入液面（第 5 周事故）</label>
+    </div>
+
+    <div class="sec">
+      <h2>理论预测 Rf</h2>
+      <div class="rfbox" id="rfPredict"><div class="hint" style="margin:0;">请在样品点中选择组分</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 中：舞台 ============ -->
+  <div class="card">
+    <div class="stagebar">
+      <div class="status">状态 <b id="stState">待放入</b> · <b id="stTime">0.0</b> min · 前沿 <b id="stFront">0.00</b> cm</div>
+      <div style="margin-left:auto; display:flex; gap:7px;">
+        <div class="seg" id="speedSeg">
+          <button data-s="1">×1</button><button data-s="8" class="on">×8</button><button data-s="60">×60</button>
+        </div>
+        <div class="seg" id="uvSeg">
+          <button data-uv="day">日光</button><button data-uv="uv" class="on">紫外 254nm</button>
+        </div>
+      </div>
+    </div>
+    <div class="stagebox"><canvas id="cv" class="scene" aria-label="TLC 展开过程：烧杯与薄层板，多个样品点平行展开"></canvas></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnStart">放入烧杯 · 开始展开</button>
+      <button class="btn btn-ghost" id="btnFinish" disabled>直接结束</button>
+      <button class="btn btn-ghost" id="btnReset" disabled>取出板子 · 重置</button>
+    </div>
+  </div>
+
+  <!-- ============ 右：结果 ============ -->
+  <div class="card res scroll">
+    <h2>结果测量 · Rf = 斑点中心 ÷ 前沿距离</h2>
+    <table>
+      <thead><tr><th>化合物</th><th>理论</th><th>实测</th><th>斑点</th></tr></thead>
+      <tbody id="rfTable"><tr><td colspan="4" style="color:var(--text2);">— 放入烧杯后开始测量 —</td></tr></tbody>
+    </table>
+    <div class="verdict" id="verdict" style="display:none;"></div>
+    <div class="hints" id="hints"></div>
+    <details>
+      <summary>模型说明</summary>
+      前沿：Lucas–Washburn 毛细上升 + 重力水头，dz/dt = C/z − G，z ∝ √t 且近顶端减速停滞（Rf ≠ 1 观察）。<br>
+      组分：Rf = 1/(1+k′)，k′ = exp((p−ε_eff)/s)，ε_eff = w_ε·ε° + w_f·φ_HBA（安息香须靠氢键受体溶剂置换硅羟基，纯 CH₂Cl₂ 洗不动）。<br>
+      斑点：颗粒在流动相/固定相间随机切换，泊车噪声生成展宽与拖尾；点样过浓 → 停驻延长 → 过载拖尾。参数按第 6 周实测校准（5:1 → 0.064 / 0.38 / 0.66）。
+    </details>
+  </div>
+</div>
+<div id="err-banner"></div>
+
+<script src="pages/tlc/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "selfweb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地个人项目工作台",
+  "scripts": {"start": "node scripts/serve.cjs", "check": "node scripts/check.cjs"},
+  "engines": {"node": ">=18"}
+}

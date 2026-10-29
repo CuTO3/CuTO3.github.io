@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁力搅拌多稳态模拟</title>
+<link rel="stylesheet" href="pages/stir/style.css">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="stylesheet" href="shared/lab-theme.css">
+<link rel="stylesheet" href="shared/theme.css"><script defer src="shared/projects.js"></script><script defer src="shared/navigation.js"></script></head>
+<body class="lab-stir">
+<div class="wrap">
+<nav class="site-nav" data-project-nav="stir" aria-label="项目导航"></nav>
+  <header>
+    <h1>磁力搅拌多稳态模拟</h1>
+    <p>50 mL 圆底烧瓶 + 3 cm 磁子。660 rpm 以下居中自转；660–980 rpm 为多稳共存区，磁子在中心自转、贴壁公转、叠加准周期三种状态间随机切换；约 800 rpm 处公转占空比达到峰值；980 rpm 以上流体动压使磁子回中。</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <canvas id="flask-canvas" class="scene" width="560" height="610" aria-label="烧瓶三维视图，显示磁子运动"></canvas>
+    </section>
+
+    <aside>
+      <div class="card" style="margin-bottom:24px;">
+        <h2>状态</h2>
+        <div class="state-name"><span class="state-dot" id="dot"></span><span id="state-label">中心自转</span></div>
+        <div class="state-sub" id="state-sub">低速同步区</div>
+        <div class="occ" aria-hidden="true">
+          <div id="occ-c" title="中心自转"></div>
+          <div id="occ-o" title="偏心公转"></div>
+          <div id="occ-m" title="叠加"></div>
+        </div>
+        <div class="occ-legend">
+          <span><i style="background:var(--c)"></i>中心自转</span>
+          <span><i style="background:var(--o)"></i>偏心公转</span>
+          <span><i style="background:var(--m)"></i>叠加</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>控制</h2>
+        <div class="ctl">
+          <div class="ctl-head">
+            <span class="name">转速</span>
+            <span><span class="val" id="rpm-val">800</span><span class="unit">rpm · <span id="rps-val">13.3</span> 圈/秒</span></span>
+          </div>
+          <input type="range" id="rpm-range" min="300" max="1300" step="10" value="800" aria-label="转速">
+          <div class="hint">多稳区 660 – 980 rpm · 公转峰约 800 rpm</div>
+        </div>
+
+        <div class="ctl">
+          <div class="ctl-head">
+            <span class="name">播放速度</span>
+            <span><span class="val" id="speed-val">0.10</span><span class="unit">×</span></span>
+          </div>
+          <input type="range" id="speed-range" min="2" max="100" step="1" value="10" aria-label="播放速度">
+          <div class="hint">1× 为真实转速，高速旋转显示为残影</div>
+        </div>
+
+        <div class="seg" role="group" aria-label="播放速度快捷档">
+          <button type="button" data-s="0.05">0.05×</button>
+          <button type="button" data-s="0.1" class="on">0.1×</button>
+          <button type="button" data-s="0.25">0.25×</button>
+          <button type="button" data-s="1">1×</button>
+        </div>
+
+        <h2 style="margin-top:4px;">状态时间线 · 最近 60 秒</h2>
+        <canvas id="timeline-canvas" class="tl" width="600" height="30" aria-label="状态随时间变化"></canvas>
+        <div class="tl-cap"><span>-60 s</span><span>现在</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    模型：三态马尔可夫切换（驻留时间指数分布，均值约 3 s），占空比以 800 rpm 为高斯峰；公转路径含 OU 噪声混沌扰动；涡流深度与转速及状态联动。实测参照：50 mL 圆底烧瓶，3×1 cm 磁子，升速 660→800→990 rpm / 降速 940→800→640 rpm。
+  </footer>
+</div>
+
+<script src="pages/stir/app.js"></script>
+</body>
+</html>

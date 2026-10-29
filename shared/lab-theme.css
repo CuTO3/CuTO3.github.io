@@ -1,0 +1,16 @@
+/* Shared visual language for the local project collection. */
+:root{--bg:#f5f4ef;--card:#fdfcf8;--text:#252a27;--text2:#697268;--accent:#365a43;--accent-soft:#e5ebdf;--track:#d2d8cc;--divider:#dedfd6;--shadow:none;--radius:14px}
+body{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+header h1{font-weight:600;letter-spacing:-.03em}header p{line-height:1.8;color:var(--text2)}
+.card{border:1px solid var(--divider)}.card h2{letter-spacing:.08em;color:#69796c;font-weight:600}
+.seg,.lane,.rfbox,.verdict,.tl{background:#edf0e7}.seg button.on{background:#365a43;color:white;box-shadow:none}
+select{background-color:#edf0e7;border:1px solid #dce1d5;border-radius:8px}select:focus{background-color:#e5ebdf}
+.btn{border-radius:9px}.btn-primary:not(:disabled):hover{background:#294533}.btn-ghost{background:#edf0e7}.btn-ghost:not(:disabled):hover{background:#e0e7d8}
+.ctl-head .val{font-weight:600}.hint,.hints{line-height:1.7}.lane-del{color:#727d6b}
+:focus-visible{outline:2px solid #496e53!important;outline-offset:3px}
+.lab-stir{padding:30px 5% 45px}.lab-stir .wrap{max-width:1240px}.lab-stir header{margin:36px 0 30px}.lab-stir header h1{font-size:36px}.lab-stir header p{font-size:13px;max-width:850px}.lab-stir .grid{grid-template-columns:minmax(0,1fr) 360px}.lab-stir canvas.scene{max-width:560px;margin:auto}.lab-stir footer{max-width:none;border-top:1px solid var(--divider);padding-top:22px;font-size:11px}
+.lab-tlc{padding:22px 3% 26px}.lab-tlc .site-nav{margin-bottom:18px;padding-bottom:16px}.lab-tlc header{gap:8px;display:block;margin-bottom:20px}.lab-tlc header h1{font-size:28px}.lab-tlc header p{font-size:12px;margin-top:5px}.lab-tlc .grid{gap:18px}.lab-tlc .stagebox{min-height:220px}
+@media(max-width:1100px){.lab-tlc{height:auto;min-height:100%;overflow:auto}.lab-tlc .grid{flex:none;grid-template-columns:260px minmax(0,1fr);align-items:stretch}.lab-tlc .card.res{display:flex;grid-column:1/-1}.lab-tlc .stagebox{min-height:450px}.lab-tlc .scroll{overflow:visible}}
+@media(max-width:860px){.lab-stir .grid{grid-template-columns:1fr}.lab-stir header h1{font-size:29px}.site-brand small{display:none}}
+@media(max-width:620px){.site-nav{align-items:flex-start;gap:14px;flex-direction:column}.site-links{gap:2px}.site-links a{padding:6px 10px;font-size:11px}.lab-tlc{padding:20px 5%}.lab-tlc .grid{grid-template-columns:minmax(0,1fr)}.lab-tlc .card.res{grid-column:auto}.lab-tlc header h1{font-size:26px}.lab-tlc .stagebox{min-height:380px}.card{padding:18px}.lab-stir header{margin-top:24px}.lab-stir header p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

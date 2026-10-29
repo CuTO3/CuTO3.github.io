@@ -1,0 +1,10 @@
+:root{--site-bg:#f5f4ef;--site-card:#fdfcf8;--site-text:#252a27;--site-muted:#697268;--site-accent:#365a43;--site-line:#dedfd6;--bg:var(--site-bg);--card:var(--site-card);--text:var(--site-text);--text2:var(--site-muted);--accent:var(--site-accent);--divider:var(--site-line)}
+body{background:var(--site-bg);color:var(--site-text);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--site-line);padding:0 0 20px;margin-bottom:24px;flex:none;line-height:1.5}
+.site-brand{display:flex;align-items:center;gap:10px;color:var(--site-text);text-decoration:none;font-size:20px;font-weight:700;white-space:nowrap}
+.site-mark{display:grid;place-items:center;width:32px;height:32px;background:#2d473a;color:white;border-radius:9px}
+.site-brand small{font-size:9px;letter-spacing:2px;color:var(--site-muted);font-weight:400;margin-left:12px}
+.site-links{display:flex;gap:8px;flex-wrap:wrap}.site-links a{color:var(--site-muted);font-size:12px;text-decoration:none;padding:7px 13px;border-radius:20px}.site-links a[aria-current=page]{background:#2d473a;color:white}.site-links a:hover{background:#e5ebdf;color:var(--site-accent)}
+:focus-visible{outline:2px solid #496e53;outline-offset:3px}
+@media(max-width:860px){.site-brand small{display:none}}
+@media(max-width:620px){.site-nav{align-items:flex-start;flex-direction:column}.site-links{gap:2px}.site-links a{padding:6px 10px;font-size:11px}}
